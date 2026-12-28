@@ -41,6 +41,9 @@ h1{font:700 24px/1 var(--head)}
 h2{font:700 40px/1 var(--head);margin-bottom:6px}
 .hero p{font-size:16px;line-height:1.4}
 .matchup{background:#fff;color:var(--text);border-radius:10px;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) 104px minmax(0,1fr)}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.links a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:2px solid currentColor;border-radius:6px;color:inherit;font-weight:700;font-size:15px;text-decoration:none;white-space:pre}
+.links a:hover{background:var(--on);color:var(--bowl)}
 .team{display:grid;justify-items:center;align-content:start;text-align:center}
 .mark{background:var(--team);color:var(--team-ink);width:100%;height:92px;display:grid;place-items:center;font:700 28px/1 var(--head)}
 .mark img{max-width:96px;max-height:66px}
@@ -150,5 +153,5 @@ footer{margin-top:36px;padding-block:18px 32px;font-size:14px;color:var(--muted)
   .board.numbers .digit{font-size:20px}.board.numbers .sq{height:38px}.board.numbers .sq i{font-size:17px}
   .people{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
-@media(max-width:420px){.bar label{font-size:0;gap:0}#find{width:145px}}
+@media(max-width:420px){.links a{flex:1 1 auto;justify-content:center;padding:0 8px;font-size:14px}.bar label{font-size:0;gap:0}#find{width:145px}}
 @media(prefers-reduced-motion:reduce){.sq.now{animation:none}}

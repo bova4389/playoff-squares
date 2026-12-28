@@ -85,6 +85,14 @@ function isMatch(n, q = query()) {
 }
 const ownerHtml = (n) => (nameOf(n) ? esc(nameOf(n)) : 'Open square');
 
+/* Links out to ESPN. They open in a new tab so the board stays put. */
+const ESPN_SITE = 'https://www.espn.com/college-football';
+function espnLinks(g) {
+  const score = g ? `${ESPN_SITE}/game/_/gameId/${g.espnId}` : `${ESPN_SITE}/scoreboard`;
+  const link = (url, text) => `<a href="${url}" target="_blank" rel="noopener">${text}<span aria-hidden="true"> \u2197</span></a>`;
+  return `<div class="links">${link(score, g ? 'Live score on ESPN' : 'Live scores on ESPN')}${link(`${ESPN_SITE}/playoff-bracket`, 'Bracket on ESPN')}</div>`;
+}
+
 /* ---------- Game tab ---------- */
 
 function teamPanel(g, side) {
@@ -150,7 +158,7 @@ function gameHtml(g) {
           <p><strong>${esc(g.tv)}</strong></p>
           <p>${esc(g.venue)}</p></div>
       </div>
-      <div class="matchup">${teamPanel(g, 'away')}<div class="status">${statusHtml(g)}</div>${teamPanel(g, 'home')}</div>
+      <div><div class="matchup">${teamPanel(g, 'away')}<div class="status">${statusHtml(g)}</div>${teamPanel(g, 'home')}</div>${espnLinks(g)}</div>
     </div></section>
     <div class="wrap">
       <p class="note">${digitsReady(g)
@@ -190,7 +198,7 @@ function payoutsHtml() {
   const q = query();
 
   return `<section class="hero"><div class="wrap totals">
-      <div><h2>Payouts</h2><p>${money(data.price)} a square covers all seven games.</p></div>
+      <div><h2>Payouts</h2><p>${money(data.price)} a square covers all seven games.</p>${espnLinks()}</div>
       <div><b>${money(paid)}</b><span>won so far</span></div>
       <div><b>${money(total - paid)}</b><span>still to win</span></div>
     </div></section>
