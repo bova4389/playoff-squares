@@ -1,0 +1,273 @@
+{
+ "price": 45,
+ "payouts": {
+  "Q1": 145,
+  "Q2": 145,
+  "Q3": 145,
+  "F": 200
+ },
+ "teams": {
+  "254": {
+   "abbr": "UTAH",
+   "school": "Utah",
+   "nick": "Utes",
+   "color": "#BE0000",
+   "ink": "#FFFFFF",
+   "seed": 2
+  },
+  "2390": {
+   "abbr": "MIA",
+   "school": "Miami",
+   "nick": "Hurricanes",
+   "color": "#005030",
+   "ink": "#FFFFFF",
+   "seed": 7
+  },
+  "87": {
+   "abbr": "ND",
+   "school": "Notre Dame",
+   "nick": "Fighting Irish",
+   "color": "#0C2340",
+   "ink": "#FFFFFF",
+   "seed": 3
+  },
+  "2294": {
+   "abbr": "IOWA",
+   "school": "Iowa",
+   "nick": "Hawkeyes",
+   "color": "#FFCD00",
+   "ink": "#111111",
+   "seed": 11
+  },
+  "61": {
+   "abbr": "UGA",
+   "school": "Georgia",
+   "nick": "Bulldogs",
+   "color": "#BA0C2F",
+   "ink": "#FFFFFF",
+   "seed": 1
+  },
+  "252": {
+   "abbr": "BYU",
+   "school": "BYU",
+   "nick": "Cougars",
+   "color": "#0047BA",
+   "ink": "#FFFFFF",
+   "seed": 8
+  },
+  "154": {
+   "abbr": "WAKE",
+   "school": "Wake Forest",
+   "nick": "Demon Deacons",
+   "color": "#2C2A29",
+   "ink": "#E0CC9E",
+   "seed": 4
+  },
+  "251": {
+   "abbr": "TEX",
+   "school": "Texas",
+   "nick": "Longhorns",
+   "color": "#B85200",
+   "ink": "#FFFFFF",
+   "seed": 5
+  }
+ },
+ "games": [
+  {
+   "id": "fiesta",
+   "name": "Fiesta Bowl",
+   "round": "Quarterfinal",
+   "espnId": "401874299",
+   "espnDate": "20261230",
+   "kickoff": "2026-12-31T00:30Z",
+   "tv": "TNT, TBS, truTV, HBO Max",
+   "venue": "State Farm Stadium, Glendale, AZ",
+   "home": "254",
+   "away": "2390",
+   "homeFrom": null,
+   "awayFrom": null,
+   "digits": null,
+   "result": null,
+   "layout": [
+    [10, 66, 7, 89, 72, 34, 35, 98, 17, 43],
+    [50, 76, 85, 21, 53, 55, 61, 64, 86, 65],
+    [9, 33, 71, 13, 28, 95, 47, 92, 93, 63],
+    [62, 81, 99, 41, 49, 11, 24, 6, 51, 39],
+    [22, 74, 94, 54, 77, 20, 26, 57, 46, 14],
+    [32, 68, 80, 82, 23, 73, 88, 87, 27, 58],
+    [67, 16, 37, 75, 59, 91, 2, 42, 30, 45],
+    [48, 15, 96, 97, 12, 100, 69, 25, 36, 60],
+    [4, 79, 18, 83, 56, 70, 8, 44, 90, 84],
+    [1, 3, 5, 52, 78, 38, 29, 40, 19, 31]
+   ]
+  },
+  {
+   "id": "cotton",
+   "name": "Cotton Bowl",
+   "round": "Quarterfinal",
+   "espnId": "401874320",
+   "espnDate": "20270101",
+   "kickoff": "2027-01-01T17:00Z",
+   "tv": "TNT, TBS, truTV, HBO Max",
+   "venue": "AT&T Stadium, Arlington, TX",
+   "home": "87",
+   "away": "2294",
+   "homeFrom": null,
+   "awayFrom": null,
+   "digits": null,
+   "result": null,
+   "layout": [
+    [24, 17, 44, 75, 85, 42, 100, 23, 33, 36],
+    [69, 68, 48, 56, 27, 20, 8, 92, 77, 96],
+    [1, 47, 51, 49, 45, 64, 97, 7, 50, 14],
+    [15, 3, 35, 98, 80, 13, 2, 95, 30, 59],
+    [19, 12, 6, 46, 60, 18, 84, 39, 21, 26],
+    [41, 5, 34, 70, 73, 9, 65, 43, 32, 91],
+    [57, 29, 93, 90, 4, 40, 78, 10, 99, 58],
+    [38, 88, 28, 37, 82, 25, 61, 72, 11, 54],
+    [52, 74, 16, 87, 31, 81, 94, 67, 71, 89],
+    [55, 83, 79, 63, 86, 66, 62, 53, 76, 22]
+   ]
+  },
+  {
+   "id": "peach",
+   "name": "Peach Bowl",
+   "round": "Quarterfinal",
+   "espnId": "401874342",
+   "espnDate": "20270101",
+   "kickoff": "2027-01-01T21:00Z",
+   "tv": "ABC, ESPN",
+   "venue": "Mercedes-Benz Stadium, Atlanta, GA",
+   "home": "61",
+   "away": "252",
+   "homeFrom": null,
+   "awayFrom": null,
+   "digits": null,
+   "result": null,
+   "layout": [
+    [12, 26, 28, 36, 30, 64, 100, 80, 53, 58],
+    [51, 62, 46, 90, 4, 76, 22, 29, 74, 31],
+    [60, 70, 32, 93, 1, 59, 71, 2, 3, 75],
+    [86, 77, 40, 98, 65, 39, 33, 17, 14, 20],
+    [55, 13, 83, 79, 23, 35, 56, 27, 34, 87],
+    [68, 57, 11, 72, 61, 18, 47, 25, 99, 91],
+    [96, 42, 82, 43, 49, 10, 73, 45, 9, 7],
+    [5, 88, 21, 19, 54, 50, 63, 6, 52, 92],
+    [81, 16, 78, 94, 85, 84, 95, 48, 67, 38],
+    [97, 44, 89, 24, 41, 15, 37, 69, 66, 8]
+   ]
+  },
+  {
+   "id": "rose",
+   "name": "Rose Bowl",
+   "round": "Quarterfinal",
+   "espnId": "401874321",
+   "espnDate": "20270101",
+   "kickoff": "2027-01-02T01:00Z",
+   "tv": "ESPN",
+   "venue": "Rose Bowl, Pasadena, CA",
+   "home": "154",
+   "away": "251",
+   "homeFrom": null,
+   "awayFrom": null,
+   "digits": null,
+   "result": null,
+   "layout": [
+    [77, 45, 99, 59, 50, 10, 24, 2, 19, 25],
+    [69, 7, 36, 46, 84, 100, 96, 23, 20, 87],
+    [92, 11, 44, 17, 51, 26, 71, 83, 31, 61],
+    [70, 12, 63, 80, 73, 67, 65, 27, 88, 68],
+    [74, 56, 81, 86, 94, 39, 55, 89, 47, 35],
+    [76, 52, 97, 9, 48, 98, 38, 16, 78, 64],
+    [75, 90, 93, 82, 60, 6, 8, 95, 22, 15],
+    [29, 32, 37, 1, 41, 33, 66, 40, 28, 3],
+    [30, 18, 49, 54, 14, 42, 53, 34, 72, 21],
+    [4, 79, 91, 13, 85, 62, 58, 43, 57, 5]
+   ]
+  },
+  {
+   "id": "orange",
+   "name": "Orange Bowl",
+   "round": "Semifinal",
+   "espnId": "401874300",
+   "espnDate": "20270114",
+   "kickoff": "2027-01-15T00:30Z",
+   "tv": "TNT",
+   "venue": "Hard Rock Stadium, Miami Gardens, FL",
+   "home": null,
+   "away": null,
+   "homeFrom": "Peach Bowl winner",
+   "awayFrom": "Rose Bowl winner",
+   "digits": null,
+   "result": null,
+   "layout": [
+    [70, 72, 85, 79, 69, 19, 7, 96, 88, 49],
+    [75, 76, 10, 82, 3, 87, 38, 14, 24, 12],
+    [57, 66, 15, 86, 54, 32, 28, 97, 41, 20],
+    [92, 73, 78, 35, 98, 8, 93, 16, 18, 68],
+    [22, 95, 56, 21, 55, 89, 94, 99, 6, 5],
+    [26, 39, 1, 4, 30, 80, 100, 51, 81, 2],
+    [65, 64, 29, 62, 44, 45, 25, 36, 67, 53],
+    [46, 42, 60, 91, 90, 84, 31, 58, 61, 23],
+    [50, 33, 71, 17, 52, 27, 9, 77, 40, 59],
+    [43, 63, 74, 34, 37, 11, 47, 13, 48, 83]
+   ]
+  },
+  {
+   "id": "sugar",
+   "name": "Sugar Bowl",
+   "round": "Semifinal",
+   "espnId": "401874301",
+   "espnDate": "20270115",
+   "kickoff": "2027-01-16T00:30Z",
+   "tv": "ABC, ESPN",
+   "venue": "Caesars Superdome, New Orleans, LA",
+   "home": null,
+   "away": null,
+   "homeFrom": "Fiesta Bowl winner",
+   "awayFrom": "Cotton Bowl winner",
+   "digits": null,
+   "result": null,
+   "layout": [
+    [53, 95, 41, 40, 71, 56, 35, 24, 45, 17],
+    [51, 46, 64, 21, 52, 44, 30, 38, 62, 74],
+    [68, 31, 26, 2, 72, 43, 16, 73, 3, 22],
+    [59, 37, 55, 8, 36, 9, 90, 66, 77, 99],
+    [88, 42, 78, 54, 33, 87, 100, 67, 86, 47],
+    [4, 98, 5, 60, 1, 80, 89, 25, 18, 79],
+    [50, 84, 85, 91, 23, 10, 34, 75, 32, 13],
+    [57, 6, 93, 65, 27, 69, 12, 19, 94, 92],
+    [14, 15, 39, 58, 7, 70, 49, 82, 76, 48],
+    [81, 97, 29, 96, 28, 63, 20, 83, 61, 11]
+   ]
+  },
+  {
+   "id": "title",
+   "name": "National Championship",
+   "round": "Championship",
+   "espnId": "401874322",
+   "espnDate": "20270125",
+   "kickoff": "2027-01-26T00:30Z",
+   "tv": "ABC, ESPN",
+   "venue": "Allegiant Stadium, Las Vegas, NV",
+   "home": null,
+   "away": null,
+   "homeFrom": "Semifinal winner",
+   "awayFrom": "Semifinal winner",
+   "digits": null,
+   "result": null,
+   "layout": [
+    [90, 81, 28, 16, 18, 89, 13, 31, 1, 85],
+    [91, 71, 10, 19, 26, 58, 70, 74, 67, 94],
+    [72, 15, 60, 66, 65, 6, 82, 50, 49, 12],
+    [25, 5, 54, 14, 59, 84, 27, 33, 53, 96],
+    [95, 30, 36, 87, 21, 63, 80, 47, 38, 11],
+    [24, 20, 17, 46, 3, 34, 83, 9, 62, 68],
+    [43, 39, 23, 44, 99, 57, 98, 88, 76, 2],
+    [48, 45, 42, 32, 78, 41, 100, 69, 97, 40],
+    [22, 7, 56, 93, 37, 64, 35, 4, 73, 61],
+    [55, 86, 77, 52, 51, 92, 75, 8, 29, 79]
+   ]
+  }
+ ]
+}
