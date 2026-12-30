@@ -232,6 +232,9 @@ function rulesHtml() {
   const drawn = freeDrawn();
   const taken = all.filter((n) => names[n]).length;
   const pay = data.payouts;
+  const spots = (100 - taken) * data.games.length;
+  const each = Math.floor(spots / taken);
+  const extra = spots % taken;
 
   // One entry per name: the numbers they bought and the free squares they got.
   const people = new Map();
@@ -268,10 +271,11 @@ function rulesHtml() {
         `<li class="${names[n] ? 'taken' : ''} ${isMatch(n, null, q) ? 'found' : ''}"><b>${n}</b><span>${names[n] ? esc(names[n]) : drawn ? 'FREE' : 'Open'}</span></li>`).join('')}</ol>
       <h3>How the free squares work</h3>
       <ul class="rules">
-        <li>70 squares are purchased, and the other 30 are given away as FREE squares.</li>
-        <li>30 free squares on each of 7 boards makes 210 free squares.</li>
-        <li>Split across 70 purchased squares, that's exactly 3 FREE squares for every square you bought. Buy two and you get six.</li>
-        <li>They're handed out at random. The 3 for each purchased square are always in 3 different games.</li>
+        <li>${taken} squares are purchased, and the other ${100 - taken} are given away as FREE squares.</li>
+        <li>${100 - taken} free squares on each of 7 boards makes ${spots} free squares.</li>
+        <li>${extra ? `Split across ${taken} purchased squares, that's at least ${each} FREE squares for every square you bought. The ${extra} left over go to ${extra} purchased squares picked at random, one each.`
+          : `Split across ${taken} purchased squares, that's exactly ${each} FREE squares for every square you bought.`}</li>
+        <li>They're handed out at random. A purchased square never gets two free squares in the same game.</li>
         <li>A free square counts only in the game it was given for, and it pays the same as a purchased one.</li>
       </ul>
       <h3>Who got which free squares</h3>
