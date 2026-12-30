@@ -1,6 +1,6 @@
 # Playoff Squares
 
-Seven College Football Playoff games, 100 squares at $45, 28 payouts ($100 for Q1, halftime, and Q3; $140 for the final, overtime included). Based on 69 sold squares; the other 31 are given away in each game.
+Seven College Football Playoff games, 100 squares at $45, 28 payouts ($100 for Q1, halftime, and Q3; $140 for the final, overtime included). Based on 70 sold squares; the other 30 are given away in each game.
 
 - `data/names.json`: who has each number, 1 to 100. An empty name is an open square.
 - `data/games.json`: games, teams, payouts, each board's number layout, and score digits.
