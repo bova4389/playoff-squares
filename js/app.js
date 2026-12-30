@@ -15,6 +15,7 @@ const timeOf = (iso) => `${when(iso, { hour: 'numeric', minute: '2-digit' })} ET
 
 let data;            // data/games.json
 let names;           // data/names.json: { "1": "Name", ... }
+let free;            // data/free.json: { game id: { free number: purchased number } }
 let view;            // the open tab
 let checkedAt = null;
 let failed = false;
@@ -77,13 +78,15 @@ function teamFor(g, side) {
   return { abbr: 'TBD', school: 'TBD', nick: g[`${side}From`] || '', color: '#5A5F66', ink: '#FFFFFF', logo: '', record: '' };
 }
 
-const nameOf = (n) => names[n] || '';
+/** Who has a number. Free squares have a different owner in each game. */
+const nameOf = (n, g) => names[n] || (g && names[free[g.id]?.[n]]) || '';
+const freeDrawn = () => Object.keys(free).length > 0;
 const query = () => $('find').value.trim().toLowerCase();
-function isMatch(n, q = query()) {
+function isMatch(n, g, q = query()) {
   if (!q) return false;
-  return /^#?\d+$/.test(q) ? Number(q.replace('#', '')) === n : nameOf(n).toLowerCase().includes(q);
+  return /^#?\d+$/.test(q) ? Number(q.replace('#', '')) === n : nameOf(n, g).toLowerCase().includes(q);
 }
-const ownerHtml = (n) => (nameOf(n) ? esc(nameOf(n)) : 'Open square');
+const ownerHtml = (n, g) => (nameOf(n, g) ? esc(nameOf(n, g)) : 'Open square');
 
 /* Links out to ESPN. They open in a new tab so the board stays put. */
 const ESPN_SITE = 'https://www.espn.com/college-football';
@@ -130,8 +133,8 @@ function boardHtml(g, grades) {
     ${r === 0 ? `<td class="side" rowspan="10"><div>${label(away)}</div></td>` : ''}
     <th scope="row" class="digit away">${ready ? g.digits.away[r] : '?'}</th>
     ${row.map((n) => {
-      const cls = [wins[n] && 'won', now?.number === n && 'now', isMatch(n, q) && 'found', !nameOf(n) && 'open'].filter(Boolean).join(' ');
-      return `<td class="sq ${cls}"><i>${n}</i>${nameOf(n) ? `<span>${esc(nameOf(n))}</span>` : ''}${wins[n] ? `<em>${wins[n].join(' ')}</em>` : ''}</td>`;
+      const cls = [wins[n] && 'won', now?.number === n && 'now', isMatch(n, g, q) && 'found', !names[n] && 'open'].filter(Boolean).join(' ');
+      return `<td class="sq ${cls}"><i>${n}${!names[n] && nameOf(n, g) ? ' <b>FREE</b>' : ''}</i>${nameOf(n, g) ? `<span>${esc(nameOf(n, g))}</span>` : ''}${wins[n] ? `<em>${wins[n].join(' ')}</em>` : ''}</td>`;
     }).join('')}</tr>`).join('');
 
   return `<div class="board-scroll" id="board-scroll" tabindex="0" role="region" aria-label="${esc(g.name)} squares board">
@@ -169,7 +172,7 @@ function gameHtml(g) {
       <h3>Payouts for this game</h3>
       <div class="pays">${grades.map((p) => `<div class="pay ${p.square ? 'done' : ''}">
         <span>${p.label}</span><b>${money(p.amount)}</b>
-        <p>${p.square ? `<strong>${ownerHtml(p.square.number)}</strong> #${p.square.number}` : 'Not decided yet'}</p>
+        <p>${p.square ? `<strong>${ownerHtml(p.square.number, g)}</strong> #${p.square.number}` : 'Not decided yet'}</p>
         <p>${p.home != null ? `${esc(away.abbr)} ${p.away}, ${esc(home.abbr)} ${p.home}` : '&nbsp;'}</p></div>`).join('')}</div>
     </div>`;
 }
@@ -178,7 +181,7 @@ function gameHtml(g) {
 
 function payoutsHtml() {
   const all = data.games.map((g) => ({ g, grades: gradeGame(g, scoreOf(g), data.payouts) }));
-  const won = all.flatMap(({ grades }) => grades).filter((p) => p.square);
+  const won = all.flatMap(({ g, grades }) => grades.map((p) => ({ ...p, g }))).filter((p) => p.square);
   const paid = won.reduce((a, p) => a + p.amount, 0);
   const total = all.flatMap(({ grades }) => grades).reduce((a, p) => a + p.amount, 0);
 
@@ -187,14 +190,13 @@ function payoutsHtml() {
   const people = new Map();
   for (const p of won) {
     const n = p.square.number;
-    const key = nameOf(n) || `Open square #${n}`;
+    const key = nameOf(n, p.g) || `Open square #${n}`;
     const row = people.get(key) || { wins: 0, amount: 0 };
     row.wins += 1;
     row.amount += p.amount;
     people.set(key, row);
   }
   const ranked = [...people].sort((a, b) => b[1].amount - a[1].amount || a[0].localeCompare(b[0]));
-  const taken = Object.values(names).filter(Boolean).length;
   const q = query();
 
   return `<section class="hero"><div class="wrap totals">
@@ -208,24 +210,75 @@ function payoutsHtml() {
         <div class="lrow lhead"><span>Game</span>${PERIODS.map((p) => `<span>${p.label}<br>${money(data.payouts[p.key])}</span>`).join('')}</div>
         ${all.map(({ g, grades }) => `<div class="lrow" data-bowl="${g.id}">
           <a class="lgame" href="#${g.id}"><strong>${esc(g.name)}</strong><span>${esc(teamFor(g, 'away').school)} vs. ${esc(teamFor(g, 'home').school)}</span></a>
-          ${grades.map((p) => `<div class="lcell ${p.square ? 'done' : ''} ${p.square && isMatch(p.square.number, q) ? 'found' : ''}"><small>${p.label}</small>
-            ${p.square ? `<strong>${ownerHtml(p.square.number)}</strong><span>#${p.square.number}, ${money(p.amount)}</span>` : `<span class="wait">${money(p.amount)}</span>`}</div>`).join('')}
+          ${grades.map((p) => `<div class="lcell ${p.square ? 'done' : ''} ${p.square && isMatch(p.square.number, g, q) ? 'found' : ''}"><small>${p.label}</small>
+            ${p.square ? `<strong>${ownerHtml(p.square.number, g)}</strong><span>#${p.square.number}, ${money(p.amount)}</span>` : `<span class="wait">${money(p.amount)}</span>`}</div>`).join('')}
         </div>`).join('')}
       </div>
       <h3>Total won</h3>
       ${ranked.length ? `<table class="rank"><thead><tr><th>Name</th><th>Payouts</th><th>Total</th></tr></thead><tbody>${ranked.map(([name, r]) =>
         `<tr class="${q && name.toLowerCase().includes(q) ? 'found' : ''}"><td>${esc(name)}</td><td>${r.wins}</td><td>${money(r.amount)}</td></tr>`).join('')}</tbody></table>`
         : '<p class="note">Winners show up here as each quarter ends, starting with the Fiesta Bowl.</p>'}
-      <h3>Who has which number</h3>
-      <p class="note">${taken} taken, ${100 - taken} open. You keep your number for all seven games, and it lands in a different spot on every board.</p>
-      <ol class="people">${Array.from({ length: 100 }, (_, i) => i + 1).map((n) =>
-        `<li class="${nameOf(n) ? 'taken' : ''} ${isMatch(n, q) ? 'found' : ''}"><b>${n}</b><span>${nameOf(n) ? esc(nameOf(n)) : 'Open'}</span></li>`).join('')}</ol>
-      <h3>How it works</h3>
+      <p class="note"><a href="#rules">See the rules, all 100 numbers, and the free squares</a></p>
+    </div>`;
+}
+
+/* ---------- Rules tab ---------- */
+
+const shortName = (g) => (g.id === 'title' ? 'Championship' : g.name.replace(' Bowl', ''));
+
+function rulesHtml() {
+  const all = Array.from({ length: 100 }, (_, i) => i + 1);
+  const q = query();
+  const drawn = freeDrawn();
+  const taken = all.filter((n) => names[n]).length;
+  const pay = data.payouts;
+
+  // One entry per name: the numbers they bought and the free squares they got.
+  const people = new Map();
+  for (const n of all) {
+    if (!names[n]) continue;
+    if (!people.has(names[n])) people.set(names[n], { bought: [], free: [] });
+    people.get(names[n]).bought.push(n);
+  }
+  for (const g of data.games) {
+    for (const [n, from] of Object.entries(free[g.id] || {})) people.get(names[from])?.free.push({ g, n: Number(n) });
+  }
+  const list = [...people].sort((a, b) => a[0].localeCompare(b[0]));
+  const hit = (name, p) => q && (name.toLowerCase().includes(q) || p.bought.some((n) => isMatch(n, null, q)));
+
+  return `<section class="hero"><div class="wrap totals">
+      <div><h2>Rules</h2><p>${money(data.price)} a square covers all seven games.</p></div>
+      <div><b>${money(pay.Q1)}</b><span>1st quarter, halftime, and 3rd quarter</span></div>
+      <div><b>${money(pay.F)}</b><span>final score</span></div>
+    </div></section>
+    <div class="wrap">
+      <h3>How to win</h3>
       <ul class="rules">
-        <li>Each game pays ${money(data.payouts.Q1)} at the end of the 1st quarter, at halftime, and at the end of the 3rd quarter, and ${money(data.payouts.F)} on the final score.</li>
-        <li>The final payout includes overtime.</li>
-        <li>Every game gets its own draw of score digits, so your odds start fresh each time.</li>
+        <li>You keep your number for all seven games. It lands in a different spot on every board.</li>
+        <li>Each board has the home team's score digits across the top and the away team's down the side.</li>
+        <li>At the end of the 1st quarter, halftime, the end of the 3rd quarter, and the end of the game, take the last digit of each team's score. The square where those two digits meet wins.</li>
+        <li>For example, if the home team leads 17 to 10, find 7 across the top and 0 down the side.</li>
+        <li>Each game pays ${money(pay.Q1)} for the 1st quarter, ${money(pay.Q2)} at halftime, ${money(pay.Q3)} for the 3rd quarter, and ${money(pay.F)} for the final. That's 28 payouts across the seven games.</li>
+        <li>The final payout goes by the final score, including overtime, not the score at the end of the 4th quarter.</li>
+        <li>Every game gets its own random draw of score digits before kickoff.</li>
       </ul>
+      <h3>All 100 numbers</h3>
+      <p class="note">${taken} purchased, ${100 - taken} ${drawn ? 'FREE' : 'open'}.</p>
+      <ol class="people">${all.map((n) =>
+        `<li class="${names[n] ? 'taken' : ''} ${isMatch(n, null, q) ? 'found' : ''}"><b>${n}</b><span>${names[n] ? esc(names[n]) : drawn ? 'FREE' : 'Open'}</span></li>`).join('')}</ol>
+      <h3>How the free squares work</h3>
+      <ul class="rules">
+        <li>70 squares are purchased, and the other 30 are given away as FREE squares.</li>
+        <li>30 free squares on each of 7 boards makes 210 free squares.</li>
+        <li>Split across 70 purchased squares, that's exactly 3 FREE squares for every square you bought. Buy two and you get six.</li>
+        <li>They're handed out at random. The 3 for each purchased square are always in 3 different games.</li>
+        <li>A free square counts only in the game it was given for, and it pays the same as a purchased one.</li>
+      </ul>
+      <h3>Who got which free squares</h3>
+      ${drawn ? `<ul class="freebies">${list.map(([name, p]) => `<li class="${hit(name, p) ? 'found' : ''}">
+        <div><strong>${esc(name)}</strong><span>Bought ${p.bought.map((n) => `#${n}`).join(', ')}</span></div>
+        <p>${p.free.map(({ g, n }) => `<a href="#${g.id}" data-bowl="${g.id}">${esc(shortName(g))} <b>#${n}</b></a>`).join('')}</p></li>`).join('')}</ul>`
+        : '<p class="note">The free squares are drawn when sign-ups close, before the first kickoff. Every name and free square will be listed here.</p>'}
     </div>`;
 }
 
@@ -238,7 +291,7 @@ function openingTab() {
 
 const fromHash = () => {
   const id = location.hash.slice(1);
-  return id === 'payouts' || data.games.some((g) => g.id === id) ? id : null;
+  return id === 'payouts' || id === 'rules' || data.games.some((g) => g.id === id) ? id : null;
 };
 
 function render() {
@@ -246,7 +299,7 @@ function render() {
   const keep = old && old.dataset.view === view ? old.scrollLeft : 0;
   document.body.dataset.bowl = view;
   const g = data.games.find((x) => x.id === view);
-  $('main').innerHTML = g ? gameHtml(g) : payoutsHtml();
+  $('main').innerHTML = g ? gameHtml(g) : view === 'rules' ? rulesHtml() : payoutsHtml();
   const board = $('board-scroll');
   if (board) { board.dataset.view = view; board.scrollLeft = keep; }
 
@@ -272,13 +325,13 @@ function show(id) {
 
 async function start() {
   try {
-    [data, names] = await Promise.all([loadJson('data/games.json'), loadJson('data/names.json')]);
+    [data, names, free] = await Promise.all(['games', 'names', 'free'].map((f) => loadJson(`data/${f}.json`)));
   } catch {
     $('main').innerHTML = '<div class="wrap"><p class="note">The boards did not load. Check your connection and refresh the page.</p></div>';
     return;
   }
-  $('tabs').innerHTML = `<a href="#payouts" data-bowl="payouts">Payouts</a>${data.games.map((g) =>
-    `<a href="#${g.id}" data-bowl="${g.id}">${esc(g.id === 'title' ? 'Championship' : g.name.replace(' Bowl', ''))}</a>`).join('')}`;
+  $('tabs').innerHTML = `<a href="#payouts" data-bowl="payouts">Payouts</a><a href="#rules" data-bowl="rules">Rules</a>${data.games.map((g) =>
+    `<a href="#${g.id}" data-bowl="${g.id}">${esc(shortName(g))}</a>`).join('')}`;
   try { $('find').value = localStorage.getItem('cfp-find') || ''; } catch { /* private browsing */ }
 
   show(fromHash() || openingTab());

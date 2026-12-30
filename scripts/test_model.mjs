@@ -3,7 +3,7 @@
 import assert from 'node:assert/strict';
 import { readEvent, gradeGame, liveSquare } from '../js/model.js';
 
-const pay = { Q1: 145, Q2: 145, Q3: 145, F: 200 };
+const pay = { Q1: 100, Q2: 100, Q3: 100, F: 140 };
 const straight = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9];
 const game = {
   digits: { home: straight, away: straight },
